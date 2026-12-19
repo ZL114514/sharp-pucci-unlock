@@ -1,0 +1,10 @@
+out/
+__pycache__/
+*.pyc
+.DS_Store
+
+*.img
+!assets/abl-unlock.img
+
+local-ota/packages/*
+!local-ota/packages/.gitkeep
