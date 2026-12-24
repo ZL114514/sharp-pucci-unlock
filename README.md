@@ -174,9 +174,12 @@ If the marker stays set, every boot returns to EDL.
 
 ## 8. Unlock
 
+After `edl reset` , the device still refuse to boot, pls enter fastboot mode by holding Power key and Volumn(+) key.
+
 ```sh
-adb reboot fastboot
 fastboot flashing unlock
+# if you keep eng abl, pls disable avb via
+# fastboot flashing unlock_critical
 ```
 
 Confirm on the phone with the volume keys; this wipes user data. Then:
@@ -189,6 +192,12 @@ Expected: `unlocked: yes`. Reboot with `fastboot reboot`.
 
 If Fastboot refuses the unlock, the OEM-unlock bit is off; tick it in Android
 (step 2) or set the byte in EDL (step 6).
+
+## Mode Info
+
+If the light flashes in RGBW order, means that the boot slot was marked as unbootable.
+
+pls use `fastboot set_active a` or something else to wirte the boot slot.
 
 ## Credits
 
