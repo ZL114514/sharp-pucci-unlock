@@ -176,29 +176,33 @@ If the marker stays set, every boot returns to EDL.
 
 ## 8. Unlock
 
-After `edl reset` , the device still refuse to boot, pls enter fastboot mode by holding Power key and Volumn(+) key.
+The unlock ABL carries a different AVB signature than the stock ABL (the
+mismatch is in the AVB chain, not in Secure Boot), so AVB verification fails
+and the system does not boot after `edl reset`. The bootloader marks the active
+slot unbootable, which shows as the LED blinking in R-G-B-W (red, green, blue,
+white) order. Enter Fastboot mode manually by holding the Power key and
+Volume Up (+) until the device starts.
 
 ```sh
 fastboot flashing unlock
-# if you keep eng abl, pls disable avb
 ```
 
-Confirm on the phone with the volume keys; this wipes user data. Then:
+Confirm on the phone with the volume keys; this wipes user data. Unlocking
+disables verification enforcement, so select the slot that holds the system and
+check the state:
 
 ```sh
+fastboot set_active a
 fastboot getvar unlocked
 ```
 
-Expected: `unlocked: yes`. Reboot with `fastboot reboot`.
+Expected: `unlocked: yes`; use `b` with `set_active` if the system is installed
+in slot B. Reboot with `fastboot reboot`.
+
+If the engineering ABL is kept, AVB can also be disabled by flashing vbmeta.
 
 If Fastboot refuses the unlock, the OEM-unlock bit is off; tick it in Android
 (step 2) or set the byte in EDL (step 6).
-
-## Mode Info
-
-If the light flashes in RGBW order, means that the boot slot was marked as unbootable.
-
-pls use `fastboot set_active a` or something else to wirte the boot slot.
 
 ## Credits
 

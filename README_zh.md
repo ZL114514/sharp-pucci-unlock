@@ -173,30 +173,31 @@ edl reset
 
 ## 8. 解锁
 
-执行 `edl reset` 后，设备仍然拒绝启动，
-请按住电源键和音量(+)键进入 fastboot 模式。
+解锁用的 ABL 的 AVB 签名与官方 ABL 不一致（差异位于 AVB 校验链，而非
+Secure Boot），AVB 校验失败，因此执行 `edl reset` 后无法启动系统。
+此时 bootloader 会将当前启动槽位标记为不可启动，表现为指示灯按 R-G-B-W
+（红、绿、蓝、白）顺序闪烁。请按住电源键和音量上（+）键，直到设备启动
+并进入 Fastboot 模式。
 
 ```sh
 fastboot flashing unlock
-# 如果你保留 eng abl，请通过刷入 vbmeta 禁用 avb
 ```
 
-在手机上用音量键确认；这会清除用户数据。然后：
+在手机上用音量键确认；这会清除用户数据。解锁后不再强制执行校验，
+因此需要重新选择存放系统的启动槽位并检查状态：
 
 ```sh
+fastboot set_active a
 fastboot getvar unlocked
 ```
 
-预期输出：`unlocked: yes`。使用 `fastboot reboot` 重启。
+预期输出：`unlocked: yes`；如果系统安装在 B 槽，请在 `set_active` 中使用 `b`。
+使用 `fastboot reboot` 重启。
+
+如果保留工程版 ABL，也可以通过刷入 vbmeta 关闭 AVB。
 
 如果 Fastboot 拒绝解锁，说明 OEM 解锁位已关闭；
 请在 Android 中勾选它（第 2 步）或在 EDL 中设置该字节（第 6 步）。
-
-## 模式信息
-
-如果指示灯按 RGBW 顺序闪烁，意味着启动槽位被标记为不可启动。
-
-请使用 `fastboot set_active a` 或其他命令写入启动槽位。
 
 ## 致谢
 
