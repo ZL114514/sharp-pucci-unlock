@@ -1,5 +1,7 @@
 # Unlocking the bootloader on Sharp AQUOS R2 compact
 
+> **[中文版](README_zh.md)** | English
+
 Notice: this was assisted by DeepSeek V4.1 Flash 1017/1214!
 
 This was possible thanks to a lot of people — see [Credits](#credits)!
@@ -178,8 +180,7 @@ After `edl reset` , the device still refuse to boot, pls enter fastboot mode by 
 
 ```sh
 fastboot flashing unlock
-# if you keep eng abl, pls disable avb via
-# fastboot flashing unlock_critical
+# if you keep eng abl, pls disable avb
 ```
 
 Confirm on the phone with the volume keys; this wipes user data. Then:
